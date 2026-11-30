@@ -169,3 +169,29 @@ h2 {
   color: #0b0d17;
   margin-left: -100px;
 }
+/* Contact Footer */
+.contact-footer {
+  max-width: 700px;
+  margin: 0 auto 50px auto;
+  padding: 20px;
+  border-top: 1px solid #2a3356;
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.contact-footer h3 {
+  font-family: 'Goldman', sans-serif;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.contact-footer a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-footer a:hover {
+  text-decoration: underline;
+  color: #7dd3fc;
+}
