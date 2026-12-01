@@ -1,5 +1,22 @@
+// Mark JS as active so text elements only hide when animations can actually run
+document.documentElement.classList.add('js-enabled');
+
 const revealElements = document.querySelectorAll('.reveal');
 const skeletonOverlay = document.getElementById('skeleton-overlay');
+
+function staggerCardContents(container, baseDelay) {
+  const items = container.querySelectorAll('h2, h3, p, .schedule-list li, .btn-register');
+
+  items.forEach((item, index) => {
+    const itemDelay = baseDelay + (index + 1) * 120;
+    item.style.transitionDelay = `${itemDelay}ms`;
+
+    // Clear inline transition-delay after completion so button hover/click transitions stay instant
+    setTimeout(() => {
+      item.style.removeProperty('transition-delay');
+    }, 650 + itemDelay);
+  });
+}
 
 function initScrollReveal() {
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -7,17 +24,19 @@ function initScrollReveal() {
 
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const delay = visibleCount++ * 180;
-        entry.target.style.transitionDelay = `${delay}ms`;
+        const cardDelay = visibleCount++ * 180;
+        entry.target.style.transitionDelay = `${cardDelay}ms`;
+
+        staggerCardContents(entry.target, cardDelay);
         entry.target.classList.add('active');
 
-        // Stop observing once revealed so it doesn't re-trigger
+        // Stop observing once revealed so animations play only once per visit
         observer.unobserve(entry.target);
 
         // Clear the inline delay after the animation finishes so card hover effects stay snappy
         setTimeout(() => {
           entry.target.style.removeProperty('transition-delay');
-        }, 700 + delay);
+        }, 700 + cardDelay);
       }
     });
   }, {
