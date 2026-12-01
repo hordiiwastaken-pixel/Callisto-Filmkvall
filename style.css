@@ -1,4 +1,8 @@
-/* 1. Connect your custom fonts */
+
+/* ========================================
+   1. CUSTOM FONTS
+======================================== */
+
 @font-face {
   font-family: 'Goldman';
   src: url('assets/fonts/Goldman/Goldman-Regular.ttf') format('truetype');
@@ -29,9 +33,20 @@
   font-weight: 400;
 }
 
-/* 2. Style the page with a dark space theme */
+
+/* ========================================
+   2. GENERAL PAGE STYLING
+======================================== */
+
 body {
-  background-color: #0b0d17; /* Deep space dark blue/black */
+  background: radial-gradient(
+    circle at top,
+    #16213e 0%,
+    #0b0d17 65%,
+    #05070e 100%
+  );
+
+  background-attachment: fixed;
   color: #ffffff;
   font-family: 'Open Sans', sans-serif;
   margin: 0;
@@ -55,7 +70,12 @@ p {
   font-size: 1.25rem;
   color: #cbd5e1;
 }
-/* Cards & Schedule Styling */
+
+
+/* ========================================
+   3. CARDS AND MAIN CONTENT
+======================================== */
+
 main {
   max-width: 700px;
   margin: 0 auto 60px auto;
@@ -64,12 +84,23 @@ main {
 
 .card {
   background-color: #161b2e;
-  border: 1px solid #2a3356;
+  border: 1px solid rgba(56, 189, 248, 0.2);
   border-radius: 12px;
   padding: 25px 30px;
   margin-bottom: 25px;
   text-align: left;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
 }
 
 h2 {
@@ -99,7 +130,12 @@ h2 {
   border-radius: 0 8px 8px 0;
   line-height: 1.5;
 }
-/* Registration Card & Button */
+
+
+/* ========================================
+   4. REGISTRATION BUTTON
+======================================== */
+
 .register-card {
   text-align: center;
   border-color: #38bdf8;
@@ -120,14 +156,22 @@ h2 {
   font-weight: 700;
   text-decoration: none;
   border-radius: 8px;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn-register:hover {
   background-color: #7dd3fc;
   transform: translateY(-2px);
 }
-/* Top Callisto Brand Header */
+
+
+/* ========================================
+   5. CALLISTO BRAND
+======================================== */
+
 .callisto-brand {
   display: flex;
   align-items: center;
@@ -153,7 +197,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0px;
+  gap: 0;
   background-color: #ffffff;
   color: #0b0d17;
   padding: 8px 18px 8px 12px;
@@ -170,7 +214,11 @@ h2 {
   margin-left: -100px;
 }
 
-/* Contact Footer */
+
+/* ========================================
+   6. CONTACT FOOTER
+======================================== */
+
 .contact-footer {
   max-width: 700px;
   margin: 0 auto 50px auto;
@@ -196,31 +244,165 @@ h2 {
   text-decoration: underline;
   color: #7dd3fc;
 }
-/* Cosmic Starry Glow & Card Polish */
-body {
-  background: radial-gradient(circle at top, #16213e 0%, #0b0d17 65%, #05070e 100%);
-  background-attachment: fixed;
-}
 
-.card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-}
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.18);
-  border-color: rgba(56, 189, 248, 0.55);
-}
+/* ========================================
+   7. SCROLL REVEAL ANIMATION
+======================================== */
 
-/* Smooth Scroll Reveal Animation */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
 }
 
 .reveal.active {
   opacity: 1;
   transform: translateY(0);
+}
+
+
+
+/* ========================================
+   8. ANIMATED STARFIELD
+======================================== */
+
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* First layer */
+.starfield::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 30% 70%, #38bdf8 50%, transparent 100%),
+    radial-gradient(2px 2px at 50% 40%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 70% 15%, #7dd3fc 50%, transparent 100%),
+    radial-gradient(2px 2px at 90% 80%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 20% 90%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 60% 60%, #38bdf8 50%, transparent 100%);
+
+  background-size: 300px 300px;
+  background-repeat: repeat;
+
+  animation:
+    starMoveOne 30s linear infinite,
+    starTwinkleOne 4s ease-in-out infinite alternate;
+}
+
+/* Second layer */
+.starfield::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+
+  background-image:
+    radial-gradient(1px 1px at 15% 35%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 40% 15%, #7dd3fc 50%, transparent 100%),
+    radial-gradient(1px 1px at 65% 75%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 85% 30%, #38bdf8 50%, transparent 100%),
+    radial-gradient(1px 1px at 25% 80%, white 50%, transparent 100%);
+
+  background-size: 220px 220px;
+  background-repeat: repeat;
+
+  animation:
+    starMoveTwo 42s linear infinite,
+    starTwinkleTwo 5.5s ease-in-out infinite alternate;
+}
+
+/* Star movement */
+@keyframes starMoveOne {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-300px, -300px);
+  }
+}
+
+@keyframes starMoveTwo {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(220px, -220px);
+  }
+}
+
+@keyframes starTwinkleOne {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes starTwinkleTwo {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+/* ========================================
+   9. MOBILE OPTIMISATION
+======================================== */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .callisto-logo {
+    height: 75px;
+  }
+
+  .callisto-title {
+    font-size: 2.3rem;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .au-brand img {
+    max-width: 150px;
+  }
+
+  .au-text {
+    font-size: 1.2rem;
+  }
+}
+
+
+/* ========================================
+   10. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card,
+  .btn-register {
+    transition: none;
+  }
 }
