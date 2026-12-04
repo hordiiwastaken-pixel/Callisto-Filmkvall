@@ -171,3 +171,56 @@ Promise.race([
     });
   }
 })();
+
+/* =========================================
+   Smooth Scroll for Top Notice Link
+   ========================================= */
+const noticeLink = document.querySelector('.notice-link');
+const registerTarget = document.getElementById('anmalan-section');
+let noticeScrollFrame = null;
+let previousScrollBehavior = '';
+
+if (noticeLink && registerTarget) {
+  noticeLink.addEventListener('click', (e) => {
+    e.preventDefault();
+
+    if (noticeScrollFrame !== null) {
+      cancelAnimationFrame(noticeScrollFrame);
+      document.documentElement.style.scrollBehavior = previousScrollBehavior;
+    }
+
+    previousScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+
+    const startY = window.scrollY;
+    const targetRect = registerTarget.getBoundingClientRect();
+    const targetY = Math.max(
+      0,
+      Math.min(
+        document.documentElement.scrollHeight - window.innerHeight,
+        startY + targetRect.top - (window.innerHeight - targetRect.height) / 2
+      )
+    );
+    const distance = targetY - startY;
+    const duration = 700;
+    const startTime = performance.now();
+
+    function scrollFrame(currentTime) {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      const easedProgress = progress < 0.5
+        ? 4 * progress ** 3
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      window.scrollTo(0, startY + distance * easedProgress);
+
+      if (progress < 1) {
+        noticeScrollFrame = requestAnimationFrame(scrollFrame);
+      } else {
+        document.documentElement.style.scrollBehavior = previousScrollBehavior;
+        noticeScrollFrame = null;
+      }
+    }
+
+    noticeScrollFrame = requestAnimationFrame(scrollFrame);
+  });
+}

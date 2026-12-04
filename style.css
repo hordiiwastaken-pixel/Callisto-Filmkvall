@@ -36,7 +36,9 @@
 /* ========================================
 2. GENERAL PAGE STYLING & HEADER
 ======================================== */
-
+html {
+  scroll-behavior: smooth;
+}
 *,
 *::before,
 *::after {
@@ -158,7 +160,16 @@ h2 {
 /* ========================================
 4. SECTION 1: MANDATORY NOTICE CALLOUT BAR
 ======================================== */
+.notice-banner .notice-link {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
 
+.notice-banner .notice-link:hover {
+  color: #7dd3fc;
+}
 .notice-banner {
   background-color: rgba(56, 189, 248, 0.09);
   border: 1px solid rgba(56, 189, 248, 0.35);
