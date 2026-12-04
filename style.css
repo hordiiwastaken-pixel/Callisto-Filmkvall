@@ -34,8 +34,14 @@
 
 
 /* ========================================
-2. GENERAL PAGE STYLING
+2. GENERAL PAGE STYLING & HEADER
 ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   background-color: #0b0d17;
@@ -51,6 +57,7 @@ body {
   margin: 0;
   padding: 0;
   text-align: center;
+  line-height: 1.6;
 }
 
 header,
@@ -62,148 +69,47 @@ main,
 }
 
 header {
-  padding: 40px 20px;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 48px 20px 28px 20px;
 }
 
 h1 {
   font-family: 'Goldman', sans-serif;
   font-size: 3rem;
-  margin-top: 20px;
+  margin: 18px 0 0 0;
   letter-spacing: 2px;
+  line-height: 1.15;
 }
 
 p {
   font-family: 'Exo', sans-serif;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: #cbd5e1;
 }
 
-
-/* ========================================
-3. CARDS AND MAIN CONTENT
-======================================== */
-
 main {
-  max-width: 700px;
-  margin: 0 auto 60px auto;
+  max-width: 740px;
+  margin: 0 auto 72px auto;
   padding: 0 20px;
-}
-
-.card,
-.sk-card {
-  background-color: #161b2e;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  border-radius: 12px;
-  padding: 25px 30px;
-  margin-bottom: 25px;
-  text-align: left;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.18);
-  border-color: rgba(56, 189, 248, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
 }
 
 h2 {
   font-family: 'Goldman', sans-serif;
-  color: #38bdf8;
-  margin-top: 0;
-  border-bottom: 1px solid #2a3356;
-  padding-bottom: 10px;
-}
-
-.card p {
-  font-family: 'Open Sans', sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-
-/* Mandatory Registration Notice Box */
-.notice-card {
-  text-align: center;
-  border-color: #38bdf8;
-}
-
-.notice-card p {
-  font-size: 1.25rem;
-  color: #ffffff;
-  margin: 6px 0;
-}
-
-.notice-card .notice-title {
-  font-family: 'Goldman', sans-serif;
   font-size: 1.55rem;
   color: #38bdf8;
+  margin: 0 0 18px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #2a3356;
   letter-spacing: 0.5px;
 }
 
-.schedule-list {
-  list-style: none;
-  padding: 0;
-}
-
-.schedule-list li {
-  background-color: #0f1322;
-  border-left: 4px solid #38bdf8;
-  padding: 12px 15px;
-  margin-bottom: 12px;
-  border-radius: 0 8px 8px 0;
-  line-height: 1.5;
-}
-
 
 /* ========================================
-4. REGISTRATION BUTTON
-======================================== */
-
-.register-card {
-  text-align: center;
-  border-color: #38bdf8;
-}
-
-.register-card h2 {
-  text-align: left;
-}
-
-.btn-register {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 14px 32px;
-  background-color: #38bdf8;
-  color: #0b0d17;
-  border: 2px solid #38bdf8;
-  font-family: 'Goldman', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  text-decoration: none;
-  border-radius: 8px;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.15s ease;
-}
-
-.btn-register:hover {
-  background-color: #0b0d17;
-  color: #38bdf8;
-  transform: translateY(-2px);
-}
-
-.btn-register:active {
-  transform: translateY(1px) scale(0.96);
-  background-color: #161b2e;
-  color: #38bdf8;
-}
-
-
-/* ========================================
-5. CALLISTO BRAND
+3. CALLISTO & AU BRANDING
 ======================================== */
 
 .callisto-brand {
@@ -211,11 +117,11 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .callisto-logo {
-  height: 105px;
+  height: 100px;
   width: auto;
 }
 
@@ -236,8 +142,8 @@ h2 {
   color: #0b0d17;
   padding: 8px 18px 8px 12px;
   border-radius: 14px;
-  margin-bottom: 15px;
-  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
 .au-text {
@@ -250,22 +156,382 @@ h2 {
 
 
 /* ========================================
-6. CONTACT FOOTER
+4. SECTION 1: MANDATORY NOTICE CALLOUT BAR
+======================================== */
+
+.notice-banner {
+  background-color: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-left: 5px solid #38bdf8;
+  border-radius: 10px;
+  padding: 16px 22px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notice-banner .notice-title {
+  font-family: 'Goldman', sans-serif;
+  font-size: 1.2rem;
+  color: #38bdf8;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.notice-banner .notice-sub {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1rem;
+  color: #f8fafc;
+  margin: 0;
+}
+
+
+/* ========================================
+5. BASE CARD & SECTION 2: INVITATION FACTS
+======================================== */
+
+.card,
+.sk-card {
+  background-color: #161b2e;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 14px;
+  padding: 30px 32px;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.card p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0 0 16px 0;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.invite-lead {
+  color: #e2e8f0;
+  margin-bottom: 22px;
+}
+
+/* Scannable 2-Column Event Facts Grid */
+.event-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.fact-item {
+  background-color: #0f1322;
+  border: 1px solid #242d4d;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fact-item.fact-primary {
+  border-color: rgba(56, 189, 248, 0.4);
+  background-color: rgba(15, 19, 34, 0.95);
+}
+
+.fact-label {
+  font-family: 'Exo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #38bdf8;
+}
+
+.fact-value {
+  font-family: 'Goldman', sans-serif;
+  font-size: 1.1rem;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.fact-note {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #94a3b8;
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.film-callout {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #242d4d;
+}
+
+.film-callout p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+
+/* ========================================
+6. SECTION 3: EDITORIAL STORY ("VARFÖR CALLISTO?")
+======================================== */
+
+.editorial-section {
+  text-align: left;
+  padding: 8px 12px;
+  border-left: 2px solid rgba(56, 189, 248, 0.25);
+  padding-left: 24px;
+}
+
+.editorial-section h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 14px;
+  font-size: 1.7rem;
+}
+
+.editorial-section p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin: 0 0 16px 0;
+}
+
+.editorial-section .editorial-lead {
+  font-family: 'Exo', sans-serif;
+  font-size: 1.2rem;
+  color: #f1f5f9;
+}
+
+.editorial-section .editorial-highlight {
+  margin-bottom: 0;
+  color: #ffffff;
+  padding: 12px 16px;
+  background-color: rgba(22, 27, 46, 0.65);
+  border-radius: 8px;
+  display: inline-block;
+}
+
+
+/* ========================================
+7. SECTION 4: TIMELINE SCHEDULE
+======================================== */
+
+.schedule-card {
+  background-color: #131829;
+}
+
+.schedule-header {
+  margin-bottom: 22px;
+}
+
+.schedule-header h2 {
+  margin-bottom: 10px;
+}
+
+.schedule-header .note {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 12px;
+  background-color: rgba(56, 189, 248, 0.1);
+  border-radius: 6px;
+  font-size: 0.98rem;
+  color: #e2e8f0;
+}
+
+.schedule-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+/* Vertical connecting line */
+.schedule-timeline::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 15px;
+  width: 2px;
+  background-color: #263154;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.step-badge {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #0f1322;
+  border: 2px solid #38bdf8;
+  color: #38bdf8;
+  font-family: 'Goldman', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.step-content {
+  background-color: #0f1322;
+  border: 1px solid #1f2744;
+  border-radius: 10px;
+  padding: 12px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-title {
+  font-family: 'Exo', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.step-desc {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.96rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+
+/* ========================================
+8. SECTION 5: PROMINENT REGISTRATION CTA
+======================================== */
+
+.register-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background-color: #182038;
+  border: 2px solid #38bdf8;
+  padding: 36px 32px;
+}
+
+/* Crisp top accent bar */
+.register-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-color: #38bdf8;
+}
+
+.register-eyebrow {
+  display: inline-block;
+  font-family: 'Exo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+.register-card h2 {
+  text-align: center;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+  font-size: 1.85rem;
+  color: #ffffff;
+}
+
+.register-card p {
+  max-width: 540px;
+  margin: 0 auto 24px auto;
+  color: #cbd5e1;
+}
+
+.btn-register {
+  display: inline-block;
+  padding: 16px 40px;
+  background-color: #38bdf8;
+  color: #0b0d17;
+  border: 2px solid #38bdf8;
+  font-family: 'Goldman', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  border-radius: 10px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-register:hover {
+  background-color: #0b0d17;
+  color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.btn-register:active {
+  transform: translateY(1px) scale(0.96);
+  background-color: #161b2e;
+  color: #38bdf8;
+}
+
+
+/* ========================================
+9. CONTACT FOOTER
 ======================================== */
 
 .contact-footer {
-  max-width: 700px;
-  margin: 0 auto 50px auto;
-  padding: 20px;
-  border-top: 1px solid #2a3356;
+  max-width: 740px;
+  margin: 0 auto 64px auto;
+  padding: 24px 20px 0 20px;
+  border-top: 1px solid #242d4d;
   text-align: center;
-  color: #cbd5e1;
+  color: #94a3b8;
 }
 
 .contact-footer h3 {
   font-family: 'Goldman', sans-serif;
+  font-size: 1.15rem;
   color: #38bdf8;
-  margin-bottom: 8px;
+  margin: 0 0 8px 0;
+}
+
+.contact-footer p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.98rem;
+  margin: 0;
 }
 
 .contact-footer a {
@@ -281,15 +547,19 @@ h2 {
 
 
 /* ========================================
-7. SCROLL REVEAL ANIMATION
+10. SCROLL REVEAL ANIMATIONS
+======================================== */
+
+/* ========================================
+10. SCROLL REVEAL ANIMATIONS
 ======================================== */
 
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(24px);
   transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out;
+    opacity 0.65s ease-out,
+    transform 0.65s ease-out;
 }
 
 .reveal.active {
@@ -298,36 +568,45 @@ h2 {
 }
 
 /* Staggered Inner Text & Element Reveals (only active when JS runs) */
+.js-enabled .reveal .register-eyebrow,
 .js-enabled .reveal h2,
 .js-enabled .reveal h3,
 .js-enabled .reveal p,
-.js-enabled .reveal .schedule-list li,
+.js-enabled .reveal .fact-item,
+.js-enabled .reveal .film-callout,
+.js-enabled .reveal .timeline-item,
 .js-enabled .reveal .btn-register {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
 }
 
+.js-enabled .reveal .register-eyebrow,
 .js-enabled .reveal h2,
 .js-enabled .reveal h3,
 .js-enabled .reveal p,
-.js-enabled .reveal .schedule-list li {
+.js-enabled .reveal .fact-item,
+.js-enabled .reveal .film-callout,
+.js-enabled .reveal .timeline-item {
   transition:
-    opacity 0.55s ease-out,
-    transform 0.55s ease-out;
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
 }
 
 .js-enabled .reveal .btn-register {
   transition:
-    opacity 0.55s ease-out,
-    transform 0.55s ease-out,
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out,
     background-color 0.2s ease,
     color 0.2s ease;
 }
 
+.js-enabled .reveal.active .register-eyebrow,
 .js-enabled .reveal.active h2,
 .js-enabled .reveal.active h3,
 .js-enabled .reveal.active p,
-.js-enabled .reveal.active .schedule-list li,
+.js-enabled .reveal.active .fact-item,
+.js-enabled .reveal.active .film-callout,
+.js-enabled .reveal.active .timeline-item,
 .js-enabled .reveal.active .btn-register {
   opacity: 1;
   transform: translateY(0);
@@ -335,7 +614,7 @@ h2 {
 
 
 /* ========================================
-8. ANIMATED STARFIELD
+11. ANIMATED STARFIELD
 ======================================== */
 
 .starfield {
@@ -383,44 +662,28 @@ h2 {
 }
 
 @keyframes starMoveOne {
-  from {
-    transform: translate(0, 0);
-  }
-  to {
-    transform: translate(-300px, -300px);
-  }
+  from { transform: translate(0, 0); }
+  to { transform: translate(-300px, -300px); }
 }
 
 @keyframes starMoveTwo {
-  from {
-    transform: translate(0, 0);
-  }
-  to {
-    transform: translate(220px, -220px);
-  }
+  from { transform: translate(0, 0); }
+  to { transform: translate(220px, -220px); }
 }
 
 @keyframes starTwinkleOne {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0.55; }
+  to { opacity: 1; }
 }
 
 @keyframes starTwinkleTwo {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.85;
-  }
+  from { opacity: 0.35; }
+  to { opacity: 0.85; }
 }
 
 
 /* ========================================
-9. SKELETON LOADING OVERLAY & SHIMMER
+12. SKELETON LOADING OVERLAY & SHIMMER
 ======================================== */
 
 body.is-loading header,
@@ -462,13 +725,11 @@ body.is-loading .contact-footer {
 }
 
 @keyframes skeletonShimmer {
-  100% {
-    transform: translateX(100%);
-  }
+  100% { transform: translateX(100%); }
 }
 
 .sk-header {
-  padding: 40px 20px;
+  padding: 48px 20px 28px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -479,12 +740,12 @@ body.is-loading .contact-footer {
   align-items: center;
   justify-content: center;
   gap: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .sk-circle {
-  width: 105px;
-  height: 105px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
 }
 
@@ -498,31 +759,44 @@ body.is-loading .contact-footer {
   width: 310px;
   height: 64px;
   border-radius: 14px;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 .sk-h1 {
   width: min(460px, 85vw);
   height: 48px;
-  margin-top: 20px;
+  margin-top: 18px;
   border-radius: 10px;
 }
 
 .sk-main {
-  max-width: 700px;
-  margin: 0 auto 60px auto;
+  max-width: 740px;
+  margin: 0 auto 72px auto;
   padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.sk-notice {
+  padding: 16px 22px;
+  border-left: 5px solid #38bdf8;
+}
+
+.sk-editorial {
+  padding: 8px 12px 8px 24px;
+  border-left: 2px solid rgba(56, 189, 248, 0.25);
 }
 
 .sk-h2 {
   width: 180px;
   height: 28px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .sk-line {
   height: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .sk-w-100 { width: 100%; }
@@ -534,22 +808,22 @@ body.is-loading .contact-footer {
 .sk-w-60  { width: 60%; }
 
 .sk-register {
-  border-color: #38bdf8;
+  border: 2px solid #38bdf8;
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .sk-btn {
-  align-self: center;
-  width: 220px;
-  height: 48px;
-  margin-top: 15px;
-  border-radius: 8px;
+  width: 230px;
+  height: 52px;
+  margin-top: 12px;
+  border-radius: 10px;
 }
 
 
 /* ========================================
-10. FLOATING REGISTRATION REMINDER
+13. FLOATING REGISTRATION REMINDER
 ======================================== */
 
 .floating-reminder {
@@ -636,12 +910,21 @@ body.is-loading .contact-footer {
 
 
 /* ========================================
-11. MOBILE OPTIMISATION & REDUCED MOTION
+14. RESPONSIVE MOBILE & REDUCED MOTION
 ======================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  header {
+    padding: 36px 16px 22px 16px;
+  }
+
   h1 {
-    font-size: 2rem;
+    font-size: 2.05rem;
+  }
+
+  main {
+    gap: 28px;
+    padding: 0 16px;
   }
 
   .callisto-logo {
@@ -652,25 +935,54 @@ body.is-loading .contact-footer {
     font-size: 2.3rem;
   }
 
-  .card,
-  .sk-card {
-    padding: 20px;
-  }
-
-  .notice-card .notice-title {
-    font-size: 1.35rem;
-  }
-
-  .notice-card p {
-    font-size: 1.1rem;
-  }
-
   .au-brand img {
     max-width: 150px;
   }
 
   .au-text {
     font-size: 1.2rem;
+  }
+
+  .card,
+  .sk-card {
+    padding: 22px 20px;
+  }
+
+  /* Stack event facts cleanly on phones */
+  .event-facts-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .editorial-section {
+    padding-left: 16px;
+  }
+
+  .schedule-timeline::before {
+    left: 13px;
+  }
+
+  .step-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 0.82rem;
+  }
+
+  .timeline-item {
+    gap: 12px;
+  }
+
+  .step-content {
+    padding: 10px 14px;
+  }
+
+  .register-card {
+    padding: 28px 20px;
+  }
+
+  .btn-register {
+    width: 100%;
+    padding: 15px 24px;
   }
 }
 
@@ -707,14 +1019,4 @@ body.is-loading .contact-footer {
     transition: none;
   }
 
-  .reveal,
-  .js-enabled .reveal h2,
-  .js-enabled .reveal h3,
-  .js-enabled .reveal p,
-  .js-enabled .reveal .schedule-list li,
-  .js-enabled .reveal .btn-register {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
 }

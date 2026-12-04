@@ -5,10 +5,12 @@ const revealElements = document.querySelectorAll('.reveal');
 const skeletonOverlay = document.getElementById('skeleton-overlay');
 
 function staggerCardContents(container, baseDelay) {
-  const items = container.querySelectorAll('h2, h3, p, .schedule-list li, .btn-register');
+  const items = container.querySelectorAll(
+    '.register-eyebrow, h2, h3, p, .fact-item, .film-callout, .timeline-item, .btn-register'
+  );
 
   items.forEach((item, index) => {
-    const itemDelay = baseDelay + (index + 1) * 120;
+    const itemDelay = baseDelay + (index + 1) * 110;
     item.style.transitionDelay = `${itemDelay}ms`;
 
     // Clear inline transition-delay after completion so button hover/click transitions stay instant
@@ -24,7 +26,7 @@ function initScrollReveal() {
 
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const cardDelay = visibleCount++ * 180;
+        const cardDelay = visibleCount++ * 160;
         entry.target.style.transitionDelay = `${cardDelay}ms`;
 
         staggerCardContents(entry.target, cardDelay);
@@ -36,11 +38,11 @@ function initScrollReveal() {
         // Clear the inline delay after the animation finishes so card hover effects stay snappy
         setTimeout(() => {
           entry.target.style.removeProperty('transition-delay');
-        }, 700 + cardDelay);
+        }, 650 + cardDelay);
       }
     });
   }, {
-    threshold: 0.15
+    threshold: 0.12
   });
 
   revealElements.forEach((el) => revealObserver.observe(el));
@@ -51,7 +53,14 @@ function finishLoading() {
   if (skeletonOverlay) {
     skeletonOverlay.classList.add('hidden');
   }
-  initScrollReveal();
+
+  // Wait two animation frames so the browser paints the initial hidden state
+  // before IntersectionObserver adds .active (otherwise transitions are skipped)
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      initScrollReveal();
+    });
+  });
 }
 
 // Wait for images & custom fonts to genuinely finish loading (with a 2.5s safety fallback)
