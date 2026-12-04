@@ -70,3 +70,95 @@ Promise.race([
   Promise.all([pageLoaded, fontsLoaded]),
   safetyTimeout
 ]).then(finishLoading);
+
+/* =========================================
+   Floating Registration Reminder Logic
+   ========================================= */
+(function initFloatingReminder() {
+  const reminder = document.getElementById('floating-reminder');
+  const closeBtn = document.getElementById('close-reminder');
+  const scrollBtn = document.getElementById('scroll-to-register');
+  const registerSection = document.getElementById('anmalan-section');
+  const mainRegisterBtn = document.querySelector('.btn-register');
+
+  if (!reminder || !registerSection) return;
+
+  const REGISTERED_KEY = 'callisto_has_registered';
+  const VISITS_KEY = 'callisto_visit_count';
+
+  // If the user already clicked the registration button in the past, never show the reminder
+  if (localStorage.getItem(REGISTERED_KEY) === 'true') {
+    return;
+  }
+
+  let dismissedThisLoad = false;
+  let reachedBottom = false;
+
+  // Track page visits
+  const previousVisits = parseInt(localStorage.getItem(VISITS_KEY) || '0', 10);
+  const currentVisits = previousVisits + 1;
+  localStorage.setItem(VISITS_KEY, String(currentVisits));
+
+  function showReminder() {
+    if (dismissedThisLoad || localStorage.getItem(REGISTERED_KEY) === 'true') return;
+    reminder.hidden = false;
+    requestAnimationFrame(() => {
+      reminder.classList.add('visible');
+    });
+  }
+
+  function hideReminder(permanent = false) {
+    reminder.classList.remove('visible');
+    setTimeout(() => {
+      reminder.hidden = true;
+    }, 350);
+
+    if (permanent) {
+      localStorage.setItem(REGISTERED_KEY, 'true');
+    } else {
+      dismissedThisLoad = true;
+    }
+  }
+
+  // Condition 1: Page opened for the second time (or more)
+  if (currentVisits >= 2) {
+    setTimeout(showReminder, 800);
+  }
+
+  // Condition 2: Scrolled to the bottom of the page and scrolled back up
+  window.addEventListener('scroll', () => {
+    if (dismissedThisLoad || localStorage.getItem(REGISTERED_KEY) === 'true') return;
+
+    const scrollPosition = window.scrollY + window.innerHeight;
+    const pageHeight = document.documentElement.scrollHeight;
+
+    // User reached near the bottom of the page
+    if (scrollPosition >= pageHeight - 80) {
+      reachedBottom = true;
+    } else if (reachedBottom && scrollPosition < pageHeight - 220) {
+      // User scrolled back up after reaching the bottom
+      showReminder();
+    }
+  }, { passive: true });
+
+  // Button inside the floating box: smoothly scroll down to the registration card
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', () => {
+      registerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  // Close cross (×): hides the box until the page is reloaded
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      hideReminder(false);
+    });
+  }
+
+  // Clicking the actual registration button permanently disables the reminder
+  if (mainRegisterBtn) {
+    mainRegisterBtn.addEventListener('click', () => {
+      hideReminder(true);
+    });
+  }
+})();

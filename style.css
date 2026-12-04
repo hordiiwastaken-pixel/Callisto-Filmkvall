@@ -1,6 +1,5 @@
-
 /* ========================================
-   1. CUSTOM FONTS
+1. CUSTOM FONTS
 ======================================== */
 
 @font-face {
@@ -35,23 +34,31 @@
 
 
 /* ========================================
-   2. GENERAL PAGE STYLING
+2. GENERAL PAGE STYLING
 ======================================== */
 
 body {
+  background-color: #0b0d17;
   background: radial-gradient(
     circle at top,
     #16213e 0%,
     #0b0d17 65%,
     #05070e 100%
   );
-
   background-attachment: fixed;
   color: #ffffff;
   font-family: 'Open Sans', sans-serif;
   margin: 0;
   padding: 0;
   text-align: center;
+}
+
+header,
+main,
+.contact-footer {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.35s ease;
 }
 
 header {
@@ -73,7 +80,7 @@ p {
 
 
 /* ========================================
-   3. CARDS AND MAIN CONTENT
+3. CARDS AND MAIN CONTENT
 ======================================== */
 
 main {
@@ -91,7 +98,6 @@ main {
   margin-bottom: 25px;
   text-align: left;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -153,7 +159,7 @@ h2 {
 
 
 /* ========================================
-   4. REGISTRATION BUTTON
+4. REGISTRATION BUTTON
 ======================================== */
 
 .register-card {
@@ -177,7 +183,6 @@ h2 {
   font-weight: 700;
   text-decoration: none;
   border-radius: 8px;
-
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -198,7 +203,7 @@ h2 {
 
 
 /* ========================================
-   5. CALLISTO BRAND
+5. CALLISTO BRAND
 ======================================== */
 
 .callisto-brand {
@@ -245,7 +250,7 @@ h2 {
 
 
 /* ========================================
-   6. CONTACT FOOTER
+6. CONTACT FOOTER
 ======================================== */
 
 .contact-footer {
@@ -276,30 +281,12 @@ h2 {
 
 
 /* ========================================
-   7. SCROLL REVEAL ANIMATION
-======================================== */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-
-  transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-/* ========================================
 7. SCROLL REVEAL ANIMATION
 ======================================== */
 
 .reveal {
   opacity: 0;
   transform: translateY(30px);
-
   transition:
     opacity 0.7s ease-out,
     transform 0.7s ease-out;
@@ -334,7 +321,7 @@ h2 {
     opacity 0.55s ease-out,
     transform 0.55s ease-out,
     background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    color 0.2s ease;
 }
 
 .js-enabled .reveal.active h2,
@@ -348,7 +335,7 @@ h2 {
 
 
 /* ========================================
-   8. ANIMATED STARFIELD
+8. ANIMATED STARFIELD
 ======================================== */
 
 .starfield {
@@ -359,12 +346,10 @@ h2 {
   overflow: hidden;
 }
 
-/* First layer */
 .starfield::before {
   content: "";
   position: absolute;
   inset: -50%;
-
   background-image:
     radial-gradient(2px 2px at 10% 20%, white 50%, transparent 100%),
     radial-gradient(2px 2px at 30% 70%, #38bdf8 50%, transparent 100%),
@@ -373,37 +358,30 @@ h2 {
     radial-gradient(2px 2px at 90% 80%, white 50%, transparent 100%),
     radial-gradient(2px 2px at 20% 90%, white 50%, transparent 100%),
     radial-gradient(2px 2px at 60% 60%, #38bdf8 50%, transparent 100%);
-
   background-size: 300px 300px;
   background-repeat: repeat;
-
   animation:
     starMoveOne 30s linear infinite,
     starTwinkleOne 4s ease-in-out infinite alternate;
 }
 
-/* Second layer */
 .starfield::after {
   content: "";
   position: absolute;
   inset: -50%;
-
   background-image:
     radial-gradient(1px 1px at 15% 35%, white 50%, transparent 100%),
     radial-gradient(2px 2px at 40% 15%, #7dd3fc 50%, transparent 100%),
     radial-gradient(1px 1px at 65% 75%, white 50%, transparent 100%),
     radial-gradient(2px 2px at 85% 30%, #38bdf8 50%, transparent 100%),
     radial-gradient(1px 1px at 25% 80%, white 50%, transparent 100%);
-
   background-size: 220px 220px;
   background-repeat: repeat;
-
   animation:
     starMoveTwo 42s linear infinite,
     starTwinkleTwo 5.5s ease-in-out infinite alternate;
 }
 
-/* Star movement */
 @keyframes starMoveOne {
   from {
     transform: translate(0, 0);
@@ -440,51 +418,16 @@ h2 {
   }
 }
 
+
 /* ========================================
-   9. MOBILE OPTIMISATION
+9. SKELETON LOADING OVERLAY & SHIMMER
 ======================================== */
 
-@media (max-width: 600px) {
-  h1 {
-    font-size: 2rem;
-  }
-
-  .callisto-logo {
-    height: 75px;
-  }
-
-  .callisto-title {
-    font-size: 2.3rem;
-  }
-
-  .card {
-    padding: 20px;
-  }
-
-  .au-brand img {
-    max-width: 150px;
-  }
-
-  .au-text {
-    font-size: 1.2rem;
-  }
-}
-
-
-/* =========================================
-   Skeleton Loading Overlay & Shimmer
-   ========================================= */
 body.is-loading header,
 body.is-loading main,
 body.is-loading .contact-footer {
   visibility: hidden;
   opacity: 0;
-}
-
-header,
-main,
-.contact-footer {
-  transition: opacity 0.35s ease;
 }
 
 #skeleton-overlay {
@@ -497,7 +440,6 @@ main,
   display: none;
 }
 
-/* Shimmer Base Surface */
 .sk-box {
   position: relative;
   overflow: hidden;
@@ -525,7 +467,6 @@ main,
   }
 }
 
-/* Header Skeleton Shapes matching actual dimensions */
 .sk-header {
   padding: 40px 20px;
   display: flex;
@@ -567,7 +508,6 @@ main,
   border-radius: 10px;
 }
 
-/* Main Cards Skeleton Shapes */
 .sk-main {
   max-width: 700px;
   margin: 0 auto 60px auto;
@@ -605,4 +545,176 @@ main,
   height: 48px;
   margin-top: 15px;
   border-radius: 8px;
+}
+
+
+/* ========================================
+10. FLOATING REGISTRATION REMINDER
+======================================== */
+
+.floating-reminder {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(130%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 34px 10px 16px;
+  background-color: rgba(22, 27, 46, 0.96);
+  border: 1px solid #38bdf8;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.floating-reminder[hidden] {
+  display: none;
+}
+
+.floating-reminder.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.reminder-text {
+  font-family: 'Exo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.reminder-btn {
+  padding: 7px 14px;
+  background-color: #38bdf8;
+  color: #0b0d17;
+  border: 2px solid #38bdf8;
+  border-radius: 7px;
+  font-family: 'Goldman', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.reminder-btn:hover {
+  background-color: #0b0d17;
+  color: #38bdf8;
+}
+
+.reminder-btn:active {
+  transform: scale(0.96);
+}
+
+.reminder-close {
+  position: absolute;
+  top: 4px;
+  right: 7px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 2px 5px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.reminder-close:hover {
+  color: #ffffff;
+}
+
+
+/* ========================================
+11. MOBILE OPTIMISATION & REDUCED MOTION
+======================================== */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .callisto-logo {
+    height: 75px;
+  }
+
+  .callisto-title {
+    font-size: 2.3rem;
+  }
+
+  .card,
+  .sk-card {
+    padding: 20px;
+  }
+
+  .notice-card .notice-title {
+    font-size: 1.35rem;
+  }
+
+  .notice-card p {
+    font-size: 1.1rem;
+  }
+
+  .au-brand img {
+    max-width: 150px;
+  }
+
+  .au-text {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .floating-reminder {
+    bottom: 12px;
+    gap: 8px;
+    padding: 9px 30px 9px 12px;
+  }
+
+  .reminder-text {
+    font-size: 0.85rem;
+  }
+
+  .reminder-btn {
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield::before,
+  .starfield::after,
+  .sk-box::after {
+    animation: none;
+  }
+
+  .starfield::before,
+  .starfield::after {
+    opacity: 0.7;
+  }
+
+  .floating-reminder {
+    transition: none;
+  }
+
+  .reveal,
+  .js-enabled .reveal h2,
+  .js-enabled .reveal h3,
+  .js-enabled .reveal p,
+  .js-enabled .reveal .schedule-list li,
+  .js-enabled .reveal .btn-register {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
