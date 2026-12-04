@@ -118,6 +118,25 @@ h2 {
   line-height: 1.6;
 }
 
+/* Mandatory Registration Notice Box */
+.notice-card {
+  text-align: center;
+  border-color: #38bdf8;
+}
+
+.notice-card p {
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin: 6px 0;
+}
+
+.notice-card .notice-title {
+  font-family: 'Goldman', sans-serif;
+  font-size: 1.55rem;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+
 .schedule-list {
   list-style: none;
   padding: 0;
