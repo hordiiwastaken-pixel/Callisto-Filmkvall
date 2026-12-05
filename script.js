@@ -150,10 +150,21 @@ Promise.race([
     }
   }, { passive: true });
 
-  // Button inside the floating box: smoothly scroll down to the registration card
+  // Button inside the floating box: smoothly scroll down and hide until user scrolls up again
   if (scrollBtn) {
     scrollBtn.addEventListener('click', () => {
       registerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Slide the floating box out of view
+      reminder.classList.remove('visible');
+      setTimeout(() => {
+        reminder.hidden = true;
+      }, 350);
+
+      // Reset scroll tracking after scrolling completes so scrolling back up triggers it again
+      setTimeout(() => {
+        reachedBottom = true;
+      }, 700);
     });
   }
 
