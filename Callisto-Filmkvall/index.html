@@ -1,6 +1,3 @@
-#I have no idea what this is. Don't delete is though
-
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -8,13 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Callisto Filmkväll</title>
   <link rel="stylesheet" href="style.css">
+  <script data-goatcounter="https://hordiiwastaken-pixel.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body class="is-loading">
+  <div class="starfield" aria-hidden="true"></div>
+
+  <!-- Skeleton Loader Overlay (removed automatically once fonts & images load) -->
+  <div id="skeleton-overlay" aria-hidden="true">
+    <div class="sk-header">
+      <div class="sk-callisto-brand">
+        <div class="sk-box sk-circle"></div>
+        <div class="sk-box sk-callisto-title"></div>
+      </div>
+      <div class="sk-box sk-au-pill"></div>
+      <div class="sk-box sk-h1"></div>
+    </div>
+
+    <div class="sk-main">
+      <div class="sk-card sk-notice">
+        <div class="sk-box sk-line sk-w-60"></div>
+        <div class="sk-box sk-line sk-w-80"></div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-box sk-h2"></div>
+        <div class="sk-box sk-line sk-w-95"></div>
+        <div class="sk-box sk-line sk-w-85"></div>
+        <div class="sk-box sk-line sk-w-60"></div>
+        <div class="sk-box sk-line sk-w-90"></div>
+      </div>
+
+      <div class="sk-editorial">
+        <div class="sk-box sk-h2"></div>
+        <div class="sk-box sk-line sk-w-90"></div>
+        <div class="sk-box sk-line sk-w-100"></div>
+        <div class="sk-box sk-line sk-w-80"></div>
+      </div>
+
+      <div class="sk-card">
+        <div class="sk-box sk-h2"></div>
+        <div class="sk-box sk-line sk-w-75"></div>
+        <div class="sk-box sk-line sk-w-95"></div>
+        <div class="sk-box sk-line sk-w-85"></div>
+      </div>
+
+      <div class="sk-card sk-register">
+        <div class="sk-box sk-h2"></div>
+        <div class="sk-box sk-line sk-w-90"></div>
+        <div class="sk-box sk-btn"></div>
+      </div>
+    </div>
+  </div>
 
   <header>
     <div class="callisto-brand">
-        <img src="assets/logos/CAllisto_logo_big_nb.png" alt="Callisto Logotyp" class="callisto-logo">      <span class="callisto-title">Callisto</span>
-    </div>a
+      <img src="assets/logos/CAllisto_logo_big_nb.png" alt="Callisto Logotyp" class="callisto-logo">
+      <span class="callisto-title">Callisto</span>
+    </div>
 
     <div class="au-brand">
       <img src="assets/logos/au-dark.png" alt="Astronomisk Ungdom Logotyp" width="190">
@@ -25,40 +72,126 @@
   </header>
 
   <main>
-    <section class="card">
-      <h2>Inbjudan</h2>
-      <p>Inner one Hej! Du är bjuden till <strong>Callisto filmkväll</strong>.</p>
-      <p>📅 <strong>Datum:</strong> Onsdag vecka 51, den 16 December <em>(datum och tid kan ändras beroende på vad ni önskar)</em></p>
-      <p>🍕 <strong>Mat:</strong> Vi bjuder på pizza och godis!</p>
-      <p>🎬 <strong>Film:</strong><em>Vi väljer film tillsammans! Vi har några förslag, ni ger några förslag. Majoritetens röst som avgör</em></p>
-    </section>
-    <section class="card">
-      <h2>Varför ska du komma?</h2>
-      <p>Vill du vara med i en rolig förening där du faktiskt får vara med och bestämma? Då är Callisto något för dig!</p>
-      <p>Callisto är en helt <strong>elevdriven och elevstyrd förening</strong>. Det betyder att det är vi elever som bestämmer vad vi vill göra, vilka aktiviteter vi arrangerar och hur föreningen utvecklas. Vi är självständiga och inte styrda av lärare eller Voxnadalens gymnasium.</p>
-      <p>Här får du möjlighet att träffa nya människor, lära känna andra elever, komma med egna idéer och vara med och skapa roliga aktiviteter. Det är din chans att påverka föreningen och göra nästa termin ännu bättre!</p>
-      <p>Och självklart bjuder vi på <strong>pizza, godis och en film!</strong></p>
+   <!-- 1. Compact Notice Callout Banner -->
+    <section class="notice-banner reveal">
+      <p class="notice-title"><strong><a href="#anmalan-section" class="notice-link">Anmälan</a> är obligatorisk!!!</strong></p>
+      <p class="notice-sub"><strong>Länken till anmälan finns i botten av sidan</strong></p>
     </section>
 
-    <section class="card">
-      <h2>Schema för kvällen</h2>
-      <p class="note">Vi tänkte börja <strong>14:40 eller 15:40</strong> beroende på vad ni vill mest.</p>
-      <ul class="schedule-list">
-        <li><strong>1. Medlemskap:</strong> Alla som deltar ska bli medlemmar i föreningen.</li>
-        <li><strong>2. Om Callisto & AU:</strong> Vi berättar om Callisto, vad vi gör och hur Astronomisk Ungdom (AU), som vi tillhör, fungerar.</li>
-        <li><strong>3. Era idéer:</strong> Berätta vad ni skulle vilja att vi hittar på under nästa termin!</li>
-        <li><strong>4. Filmdags:</strong><em></em> Vi röstar fram filmen och gör oss redo för en trevlig filmkväll!!</li>
-        <li><strong>5. Avslutning:</strong> Efter filmen hjälps vi åt att plocka undan och städa klassrummet.</li>
+    <!-- 2. Event Details Card with Scannable Key Facts -->
+    <section class="card invite-card reveal">
+      <h2>Inbjudan</h2>
+      <p class="invite-lead">Hej! Du är bjuden till <strong>Callisto filmkväll</strong> (anmälan är öppen till och med 15/12 23:59).</p>
+
+      <div class="event-facts-grid">
+        <div class="fact-item fact-primary">
+          <span class="fact-label">📅 Datum & Tid</span>
+          <span class="fact-value">Torsdag v. 51, 17 December</span>
+          <span class="fact-note"><em>Datum och tid kan ändras beroende på vad ni önskar. Senaste tid för att önska är 11/12 23:59</em></span>
+        </div>
+
+        <div class="fact-item fact-primary">
+          <span class="fact-label">📍 Plats</span>
+          <span class="fact-value">Inne på VoxGym</span>
+          <span class="fact-note"><em>Vi har inte fått exact clasrum ännu</em></span>
+
+        </div>
+
+        <div class="fact-item">
+          <span class="fact-label">🍿 Mat</span>
+          <span class="fact-value">Vi bjuder på snäcks!</span>
+          <span class="fact-note"><em>Ni får önska vilka</em></span>
+        </div>
+
+        <div class="fact-item">
+          <span class="fact-label">🪙 Pris</span>
+          <span class="fact-value">HELT FRI</span>
+          <span class="fact-note"><em>Det är bara att komma (efter du har anmält dig)</em></span>
+        </div>
+      </div>
+
+      <div class="film-callout">
+        <p>🎬 <strong>Film: Ni väljer filmen!</strong> <em> Vi har några egna förslag, men ni får självklart också komma fram med egna (man kan lämna in föslag till och med 11/12 23:59)</em></p>
+      </div>
+    </section>
+
+    <!-- 3. Editorial Narrative Section (Open layout for visual rhythm) -->
+    <section class="editorial-section reveal">
+      <h2>Varför Callisto?</h2>
+      <p class="editorial-lead">Vill du vara med i en rolig förening där du faktiskt får vara med och bestämma? Då är Callisto något för dig!</p>
+      <p>Callisto är en helt <strong>elevdriven och elevstyrd förening</strong>. Det betyder att det är vi elever som bestämmer vad vi ska göra, vilka aktiviteter vi arrangerar och hur föreningen utvecklas. Vi är självständiga och inte styrda av lärare eller Voxnadalens gymnasium.</p>
+      <p>Här får du möjlighet att träffa nya människor, lära känna andra elever, komma med egna idéer och vara med och skapa roliga aktiviteter</p>
+      <p class="editorial-highlight">Och självklart bjuder vi på <strong>läsk, godis och en film!</strong></p>
+    </section>
+
+    <!-- 4. Structured Vertical Timeline Schedule -->
+    <section class="card schedule-card reveal">
+      <div class="schedule-header">
+        <h2>Schema för kvällen</h2>
+        <p class="note">Vi tänkte börja <strong>17:00</strong> (beroende på vad erat svar i anmälan)</p>
+      </div>
+
+      <ul class="schedule-timeline">
+        <li class="timeline-item">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <div class="step-content">
+            <strong class="step-title">Välkomna & <a href="https://ebas.astronomiskungdom.se/blimedlem/108" target="_blank" rel="noopener noreferrer" class="timeline-link">medlemskap</a></strong>
+            <span class="step-desc">Medlemskap är obligatoriskt för alla deltagare (man kan bli medlem på plats eller efter <a href="https://ebas.astronomiskungdom.se/blimedlem/108" target="_blank" rel="noopener noreferrer" class="timeline-link">länken</a>)</span>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <div class="step-content">
+            <strong class="step-title">Lära känna Callisto & AU</strong>
+            <span class="step-desc">Vi berättar om Callisto, vad vi gör och hur Astronomisk Ungdom (AU), som vi tillhör, fungerar.</span>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <div class="step-content">
+            <strong class="step-title">Förslag inför nästa termin</strong>
+            <span class="step-desc">Berätta vad ni skulle vilja att vi hittar på under nästa termin!</span>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="step-badge" aria-hidden="true">4</span>
+          <div class="step-content">
+            <strong class="step-title">Film och snacks</strong>
+            <span class="step-desc">Vi kollar film som blev vald efter röstningen!</span>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="step-badge" aria-hidden="true">5</span>
+          <div class="step-content">
+            <strong class="step-title">Vi hjälps åt att städa</strong>
+            <span class="step-desc">Efter filmen hjälps vi åt att plocka undan och städa klassrummet.</span>
+          </div>
+        </li>
       </ul>
     </section>
-    <section class="card register-card">
+
+    <!-- 5. Prominent Primary CTA Registration Card -->
+    <section id="anmalan-section" class="card register-card reveal">
+      <span class="register-eyebrow">Sista steget</span>
       <h2>Anmälan</h2>
-      <p>Vill du komma? Fyll i anmälningsformuläret nedan! Där kan du också rösta på vilken starttid som passar dig bäst och lämna egna filmförslag.</p>
+      <p>Vill du komma? Fyll i anmälningsformuläret nedan! Där kan du också önska snäcks och lämna in filmförslag</p>
       <a href="https://forms.gle/gen6QPXLAUMK9H8R7" target="_blank" rel="noopener noreferrer" class="btn-register">
         Anmäl dig till mötet
       </a>
     </section>
   </main>
+
+  <footer class="contact-footer reveal">
+    <h3>Har du frågor?</h3>
+    <p>mejla mig på <a href="mailto:hordii.balabanov@vox.ovanaker.se">hordii.balabanov@vox.ovanaker.se</a>. Jag svarar snarast som möjligt!</p>
+  </footer>
+
+  <!-- Floating Registration Reminder -->
+  <aside id="floating-reminder" class="floating-reminder" aria-live="polite" hidden>
+    <button type="button" id="close-reminder" class="reminder-close" aria-label="Stäng påminnelse">×</button>
+    <span class="reminder-text">Har du anmält dig?</span>
+    <button type="button" id="scroll-to-register" class="reminder-btn">Anmäl dig här</button>
+  </aside>
 
   <script src="script.js"></script>
 </body>

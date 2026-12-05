@@ -197,6 +197,17 @@ h2 {
   margin: 0;
 }
 
+.timeline-link {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.timeline-link:hover {
+  color: #7dd3fc;
+}
+
 
 /* ========================================
 5. BASE CARD & SECTION 2: INVITATION FACTS
