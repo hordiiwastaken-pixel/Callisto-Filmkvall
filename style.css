@@ -155,7 +155,45 @@ h2 {
   color: #0b0d17;
   margin-left: -100px;
 }
+/* ========================================
+LATEST UPDATE BOX
+======================================== */
 
+.update-banner {
+  background-color: rgba(56, 189, 248, 0.14);
+  border: 1px solid #38bdf8;
+  border-left: 5px solid #38bdf8;
+  border-radius: 12px;
+  padding: 18px 22px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.update-banner .update-title {
+  font-family: 'Goldman', sans-serif;
+  font-size: 1.25rem;
+  color: #38bdf8;
+  margin: 0 0 2px 0;
+  letter-spacing: 0.6px;
+}
+
+.update-banner .update-item {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.update-banner .update-date {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 4px 0 0 0;
+}
 
 /* ========================================
 4. SECTION 1: MANDATORY NOTICE CALLOUT BAR
